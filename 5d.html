@@ -1,0 +1,49 @@
+5d. . Write a program, to explain the importance of CSS Box model using i. Content ii. Border iii. Margin iv. padding
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Box Model Example</title>
+<style>
+    .box {
+      width: 300px;
+      height: 100px;
+      background-color: lightblue;         /* Content area */
+      padding: 20px;                       /* Space inside the box, around content */
+      border: 5px solid darkblue;          /* Border surrounding padding */
+      margin: 30px;                        /* Space outside the box */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .info {
+      font-size: 14px;
+      background-color: #fff;
+      padding: 10px;
+      margin: 20px;
+      border-left: 3px solid #333;
+    }
+</style>
+</head>
+<body>
+
+<h2>CSS Box Model Demonstration</h2>
+
+<div class="box">
+    This is the content area.
+</div>
+
+<div class="info">
+<strong>Content</strong>: The actual text or element inside the box.<br>
+<strong>Padding</strong>: Space between the content and the border (inside the box).<br>
+<strong>Border</strong>: The line surrounding the padding and content.<br>
+<strong>Margin</strong>: Space outside the border, separating this box from others.
+</div>
+
+</body>
+</html>

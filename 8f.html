@@ -1,0 +1,33 @@
+
+8F.Write a program to display the denomination of the amount deposited in the bank in terms of 100’s, 50’s, 20’s, 10’s, 5’s, 2’s & 1’s. (Eg: If deposited amount is Rs.163, the output should be 1-100’s, 1-50’s, 1- 10’s, 1-2’s & 1-1’s)
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bank Denomination Calculator</title>
+</head>
+<body>
+
+<script>
+  // Get the deposited amount from the user
+  let amount = parseInt(prompt("Enter the amount deposited (in Rs):"));
+  let originalAmount = amount;
+
+  // Denominations
+  const denominations = [100, 50, 20, 10, 5, 2, 1];
+
+  document.write(`<h3>Breakdown of Rs.${originalAmount}:</h3>`);
+
+  denominations.forEach(denom => {
+    let count = Math.floor(amount / denom);
+    if (count > 0) {
+      document.write(`${count} x Rs.${denom}<br>`);
+      amount = amount % denom;
+    }
+  });
+</script>
+
+</body>
+</html>

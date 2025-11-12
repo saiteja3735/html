@@ -1,0 +1,71 @@
+5. CSS with Color, Background, Font, Text and CSS Box Model a. Write a program to demonstrate the various ways you can reference a color in CSS.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Color Reference Types</title>
+  <style>
+    /* 1. Named Color */
+    .named-color {
+      background-color: red;
+      color: white;
+      padding: 10px;
+    }
+
+    /* 2. Hexadecimal Color */
+    .hex-color {
+      background-color: #3498db;
+      color: white;
+      padding: 10px;
+    }
+
+    /* 3. RGB Color */
+    .rgb-color {
+      background-color: rgb(60, 179, 113); /* medium sea green */
+      color: white;
+      padding: 10px;
+    }
+
+    /* 4. RGBA Color */
+    .rgba-color {
+      background-color: rgba(255, 99, 71, 0.6); /* tomato with transparency */
+      color: black;
+      padding: 10px;
+    }
+
+    /* 5. HSL Color */
+    .hsl-color {
+      background-color: hsl(120, 100%, 25%); /* dark green */
+      color: white;
+      padding: 10px;
+    }
+
+    /* 6. HSLA Color */
+    .hsla-color {
+      background-color: hsla(240, 100%, 50%, 0.5); /* semi-transparent blue */
+      color: black;
+      padding: 10px;
+    }
+
+    /* Styling for layout */
+    div {
+      margin: 10px 0;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Ways to Reference Color in CSS</h1>
+
+  <div class="named-color">Named Color: red</div>
+  <div class="hex-color">Hexadecimal Color: #3498db</div>
+  <div class="rgb-color">RGB Color: rgb(60, 179, 113)</div>
+  <div class="rgba-color">RGBA Color: rgba(255, 99, 71, 0.6)</div>
+  <div class="hsl-color">HSL Color: hsl(120, 100%, 25%)</div>
+  <div class="hsla-color">HSLA Color: hsla(240, 100%, 50%, 0.5)</div>
+
+</body>
+</html>

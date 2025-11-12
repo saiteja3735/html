@@ -1,0 +1,88 @@
+9.Java script Functions and Events
+a.Design a appropriate function should be called to display 
+i.Factorial of that number 
+ii.Fibonacci series up to that number
+iii.Prime numbers up to that number
+iv.Is it palindrome or not
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Auto Number Analyzer</title>
+<style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+    }
+    #output {
+      margin-top: 20px;
+    }
+    .result {
+      margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h2>Type a Number:</h2>
+<input type="number" id="numberInput" placeholder="Enter a number">
+<div id="output"></div>
+
+<script>
+  const input = document.getElementById("numberInput");
+  const output = document.getElementById("output");
+
+  input.addEventListener("input", function () {
+    const num = parseInt(input.value);
+    output.innerHTML = ""; // Clear previous output
+
+    if (isNaN(num) || num < 0) {
+      output.innerHTML = "<div class='result'>Please enter a valid non-negative number.</div>";
+      return;
+    }
+
+    // Factorial
+    let fact = 1;
+    for (let i = 2; i <= num; i++) {
+      fact *= i;
+    }
+    output.innerHTML += `<div class='result'>Factorial of ${num} is ${fact}</div>`;
+
+    // Fibonacci Series
+    let fib = [0, 1];
+    while (fib[fib.length - 1] + fib[fib.length - 2] <= num) {
+      fib.push(fib[fib.length - 1] + fib[fib.length - 2]);
+    }
+    const fibSeries = fib.filter(n => n <= num).join(", ");
+    output.innerHTML += `<div class='result'>Fibonacci series up to ${num}: ${fibSeries}</div>`;
+
+    // Prime Numbers
+    const primes = [];
+    for (let i = 2; i <= num; i++) {
+      let isPrime = true;
+      for (let j = 2; j <= Math.sqrt(i); j++) {
+        if (i % j === 0) {
+          isPrime = false;
+          break;
+        }
+      }
+      if (isPrime) primes.push(i);
+    }
+    output.innerHTML += `<div class='result'>Prime numbers up to ${num}: ${primes.join(", ")}</div>`;
+
+    // Palindrome Check
+    const str = num.toString();
+    const reversed = str.split('').reverse().join('');
+    const isPalindrome = (str === reversed);
+    output.innerHTML += `<div class='result'>${num} is ${isPalindrome ? '' : 'not '}a palindrome</div>`;
+  });
+</script>
+
+</body>
+</html>

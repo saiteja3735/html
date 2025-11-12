@@ -1,0 +1,74 @@
+ 3. HTML 5 and Cascading Style Sheets, Types of CSS
+a. Write a HTML program, that makes use of <article>, <aside>, <figure>, <figcaption>,
+<footer>, <header>, <main>, <nav>, <section>, <div>, <span> tags.
+
+Program:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML5 Semantic Elements Example</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        header, nav, main, footer {
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin: 5px;
+        }
+        aside {
+            background-color: #f9f9f9;
+            padding: 10px;
+        }
+        figure {
+            margin: 10px 0;
+        }
+        .highlight {
+            color: red;
+            font-weight: bold;
+        }
+</style>
+</head>
+<body>
+
+<header>
+<h1>My Personal Blog</h1>
+<p>Welcome to my world of thoughts.</p>
+</header>
+
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Articles</a></li>
+<li><a href="#">Gallery</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+
+<main>
+<section>
+<h2>Latest Articles</h2>
+
+<article>
+<h3>Why Learn HTML5?</h3>
+<p>HTML5 provides semantic tags that make your code cleaner and more accessible. 
+                    Here's an example of a <span class="highlight">highlighted</span> word using the &lt;span&gt; tag.
+</p>
+
+<figure>
+<img src="https://via.placeholder.com/300x150" alt="Sample Image">
+<figcaption>An example image using the &lt;figure&gt; and &lt;figcaption&gt; tags.</figcaption>
+</figure>
+</article>
+</section>
+
+<aside>
+<h3>About the Author</h3>
+<p>This blog is maintained by a passionate web developer sharing tips and tutorials.</p>
+</aside>
+
+<section>
+<div>
+<h3>Tech News</h3

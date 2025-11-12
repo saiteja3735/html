@@ -1,0 +1,54 @@
+5b. Write a CSS rule that places a background image halfway down the page, tilting it horizontally. The image should remain in place when the user scrolls up or down.
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fixed & Flipped Background Image with Pseudo-element</title>
+<style>
+    /* Container styling */
+    .background-container {
+      position: relative;
+      height: 2000px; /* Allow scrolling for demonstration */
+      z-index: 1; /* Ensures the content is above the pseudo-element */
+      padding: 50px;
+      color: white;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Styling for the pseudo-element that holds the background image */
+    .background-container::before {
+      content: ''; /* Required for the pseudo-element */
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://www.w3schools.com/w3images/forest.jpg'); /* Using the image link */
+      background-repeat: no-repeat;
+      background-position: center 50%; /* Image positioned halfway down */
+      background-attachment: fixed; /* Image stays in place during scroll */
+      background-size: cover; /* Ensure the image covers the entire container */
+      transform: scaleX(-1); /* Flips the image horizontally */
+      z-index: -1; /* Keeps the pseudo-element behind the content */
+    }
+
+    /* Example content styling */
+    .content {
+      z-index: 2;
+    }
+</style>
+</head>
+<body>
+
+<div class="background-container">
+<div class="content">
+<h1>Fixed & Flipped Background Image with Pseudo-element</h1>
+<p>This background image stays fixed and tilted horizontally, and it's applied using a pseudo-element.</p>
+</div>
+</div>
+
+</body>
+</html>

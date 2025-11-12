@@ -1,0 +1,87 @@
+9C.Write a program to validate the following fields in a registration page.
+i.Name (start with alphabet and followed by alphanumeric and the length should not be less than 6 characters) 
+ii.Mobile (only numbers and length 10 digits)
+iii.E-mail (should contain format like xxxxxxx@xxxxxx.xxx)
+
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form Validation</title>
+<style>
+    body { font-family: Arial; padding: 20px; }
+    input { margin-bottom: 10px; padding: 8px; width: 300px; }
+    .error { color: red; font-size: 14px; }
+    .success { color: green; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="registrationForm" onsubmit="return validateForm()">
+<label>Name:</label><br>
+<input type="text" id="name"><br>
+<span id="nameError" class="error"></span><br>
+
+<label>Mobile:</label><br>
+<input type="text" id="mobile"><br>
+<span id="mobileError" class="error"></span><br>
+
+<label>Email:</label><br>
+<input type="text" id="email"><br>
+<span id="emailError" class="error"></span><br>
+
+<input type="submit" value="Register">
+</form>
+
+<div id="successMsg" class="success"></div>
+
+<script>
+  function validateForm() {
+    // Clear previous messages
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("mobileError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("successMsg").innerText = "";
+
+    let isValid = true;
+
+    // Get values
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    // Name validation: starts with letter, followed by alphanumerics, min 6 characters
+    const namePattern = /^[A-Za-z][A-Za-z0-9]{5,}$/;
+    if (!namePattern.test(name)) {
+      document.getElementById("nameError").innerText = "Invalid name. Must start with a letter and be at least 6 characters.";
+      isValid = false;
+    }
+
+    // Mobile validation: exactly 10 digits
+    const mobilePattern = /^[0-9]{10}$/;
+    if (!mobilePattern.test(mobile)) {
+      document.getElementById("mobileError").innerText = "Mobile must be exactly 10 digits.";
+      isValid = false;
+    }
+
+    // Email validation: basic format check
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailPattern.test(email)) {
+      document.getElementById("emailError").innerText = "Invalid email format.";
+      isValid = false;
+    }
+
+    if (isValid) {
+      document.getElementById("successMsg").innerText = "Registration successful!";
+    }
+
+    return false; // prevent form submission for demo purposes
+  }
+</script>
+
+</body>
+</html>

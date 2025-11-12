@@ -1,0 +1,32 @@
+6. Applying JavaScript - internal and external, I/O, Type Conversion 
+a. Write a program to embed internal and external JavaScript in a web page.
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Internal and External JavaScript</title>
+
+<!-- External JavaScript -->
+<script>
+function showExternalMessage() {
+  alert("This is an External JavaScript alert!");
+}
+</script>
+
+<!-- Internal JavaScript -->
+<script>
+    function showInternalMessage() {
+      alert("This is an Internal JavaScript alert!");
+    }
+</script>
+</head>
+<body>
+
+<h1>JavaScript Embedding</h1>
+
+<button onclick="showInternalMessage()">Run Internal Script</button>
+<button onclick="showExternalMessage()">Run External Script</button>
+
+</body>
+</html>

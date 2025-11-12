@@ -1,0 +1,37 @@
+7. JavaScript Pre-defined and User-defined Objects
+a.Write a program using document object properties and methods.
+ 
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Document Object Example</title>
+<script>
+        function displayInfo() {
+            // Accessing document properties
+            let title = document.title;
+            let url = document.URL;
+            let lastModified = document.lastModified;
+
+            // Displaying information in the page using document methods
+            document.getElementById("info").innerHTML =
+"<h3>Document Information</h3>" +
+"<p><strong>Title:</strong>" + title + "</p>" +
+"<p><strong>URL:</strong>" + url + "</p>" +
+"<p><strong>Last Modified:</strong>" + lastModified + "</p>";
+        }
+
+        function changeTitle() {
+            // Changing the document title using a document property
+            document.title = "New Title Set by JavaScript";
+            alert("Title changed to: " + document.title);
+        }
+</script>
+</head>
+<body onload="displayInfo()">
+<h2>JavaScript Document Object Demo</h2>
+<div id="info"></div>
+<button onclick="changeTitle()">Change Document Title</button>
+</body>
+</html>

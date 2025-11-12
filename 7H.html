@@ -1,0 +1,53 @@
+7H.Write a program to explain user-defined object by using properties, methods, accessors, constructors and display.
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>User-defined Object Example</title>
+<script>
+        // Constructor function for a Student object
+        function Student(name, age, grade) {
+            // Properties
+            this.name = name;
+            this.age = age;
+            this.grade = grade;
+
+            // Method
+            this.displayInfo = function() {
+                return `Name: ${this.name}, Age: ${this.age}, Grade: ${this.grade}`;
+            };
+
+            // Accessor: Getter for grade
+            this.getGrade = function() {
+                return this.grade;
+            };
+
+            // Accessor: Setter for grade
+            this.setGrade = function(newGrade) {
+                this.grade = newGrade;
+            };
+        }
+
+        function createAndDisplayStudent() {
+            // Create a new student object using the constructor
+            let student1 = new Student("Alice", 16, "A");
+
+            // Use setter to change the grade
+            student1.setGrade("A+");
+
+            // Display student info
+            document.getElementById("output").innerHTML =
+"<h3>Student Information</h3>" +
+"<p><strong>Using Method:</strong>" + student1.displayInfo() + "</p>" +
+"<p><strong>Using Getter:</strong> Grade is " + student1.getGrade() + "</p>";
+        }
+</script>
+</head>
+<body>
+<h2>User-defined Object in JavaScript</h2>
+<button onclick="createAndDisplayStudent()">Create and Display Student</button>
+<div id="output"></div>
+</body>
+</html>

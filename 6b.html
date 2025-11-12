@@ -1,0 +1,31 @@
+ 6b. Write a program to explain the different ways for displaying output.
+Program:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Output Methods</title>
+</head>
+<body>
+
+<h2>JavaScript Output Examples</h2>
+
+<div id="output-area"></div>
+
+<script>
+    // 1. Alert Box
+    alert("This is an alert box (popup)");
+
+    // 2. Document Write (use sparingly)
+    document.write("This is written using document.write()<br>");
+
+    // 3. Console Log (for developers)
+    console.log("This message is logged to the browser console");
+
+    // 4. InnerHTML (most common for updating page content)
+    document.getElementById("output-area").innerHTML = "This content was inserted using innerHTML!";
+</script>
+
+</body>
+</html>

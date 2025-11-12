@@ -1,0 +1,41 @@
+7G.Write a program using date object properties and methods.
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Date Object Example</title>
+<script>
+        function showDateInfo() {
+            // Create a new Date object for the current date and time
+            let now = new Date();
+
+            // Extract date and time details using Date methods
+            let dateString = now.toDateString();   // e.g., "Tue May 13 2025"
+            let timeString = now.toTimeString();   // e.g., "13:45:30 GMT+0000"
+            let year = now.getFullYear();          // e.g., 2025
+            let month = now.getMonth() + 1;        // Months are zero-based (0 = Jan)
+            let day = now.getDate();               // Day of the month
+            let weekday = now.getDay();            // Day of the week (0 = Sunday)
+
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+            // Display the results
+            document.getElementById("output").innerHTML =
+"<h3>Date Object Information</h3>" +
+"<p><strong>Full Date:</strong>" + dateString + "</p>" +
+"<p><strong>Time:</strong>" + timeString + "</p>" +
+"<p><strong>Year:</strong>" + year + "</p>" +
+"<p><strong>Month:</strong>" + month + "</p>" +
+"<p><strong>Day of Month:</strong>" + day + "</p>" +
+"<p><strong>Day of Week:</strong>" + days[weekday] + "</p>";
+        }
+</script>
+</head>
+<body>
+<h2>JavaScript Date Object Demo</h2>
+<button onclick="showDateInfo()">Show Current Date & Time</button>
+<div id="output"></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+8D.Write a program to print data in object using for-in, for-each and for-of loops.
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loop Through Object Data</title>
+</head>
+<body>
+
+<script>
+  // Define an object
+  const person = {
+    name: "Alice",
+    age: 30,
+    city: "New York"
+  };
+
+  document.write("<h3>Using for...in (for object properties):</h3>");
+  for (let key in person) {
+    document.write(`${key}: ${person[key]}<br>`);
+  }
+
+  document.write("<h3>Using forEach (on Object.entries):</h3>");
+  Object.entries(person).forEach(([key, value]) => {
+    document.write(`${key}: ${value}<br>`);
+  });
+
+  document.write("<h3>Using for...of (on Object.entries):</h3>");
+  for (let [key, value] of Object.entries(person)) {
+    document.write(`${key}: ${value}<br>`);
+  }
+</script>
+
+</body>
+</html>

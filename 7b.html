@@ -1,0 +1,46 @@
+7B.Write a program using window object properties and methods.
+
+Program:
+<!DOCTYPE html>
+<html>
+<head>
+<title>Window Object Example</title>
+<script>
+        function showWindowProperties() {
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let locationHref = window.location.href;
+
+            document.getElementById("output").innerHTML =
+"<h3>Window Properties</h3>" +
+"<p><strong>Width:</strong>" + width + " px</p>" +
+"<p><strong>Height:</strong>" + height + " px</p>" +
+"<p><strong>Current URL:</strong>" + locationHref + "</p>";
+        }
+
+        function openNewWindow() {
+            // Opens a new browser window with specified dimensions
+            window.open("https://www.example.com", "_blank", "width=600,height=400");
+        }
+
+        function confirmReload() {
+            // Use confirm method of window
+            if (window.confirm("Do you want to reload this page?")) {
+                window.location.reload();
+            }
+        }
+
+        function showAlert() {
+            window.alert("This is a window alert!");
+        }
+</script>
+</head>
+<body onload="showWindowProperties()">
+<h2>JavaScript Window Object Demo</h2>
+<div id="output"></div>
+
+<button onclick="openNewWindow()">Open New Window</button>
+<button onclick="confirmReload()">Confirm and Reload</button>
+<button onclick="showAlert()">Show Alert</button>
+</body>
+</html>

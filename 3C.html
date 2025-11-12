@@ -1,0 +1,58 @@
+3C.Write a program to apply different types (or levels of styles or style specification formats) - inline, internal, external styles to HTML elements. (identify selector, property and value).
+
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Style Levels Example</title>
+
+<!-- Internal CSS -->
+<style>
+        h1 {
+            color: blue;
+            text-align: center;
+        }
+
+        #internal-text {
+            font-style: italic;
+        }
+</style>
+
+<!-- Link to External CSS -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Different Types of CSS Styles</h1>
+
+<!-- Inline CSS -->
+<p style="color: red; font-weight: bold;">
+        This paragraph uses <strong>inline CSS</strong>.<br>
+        Selector: `p` | Property: color | Value: red
+</p>
+
+<!-- Internal CSS -->
+<p id="internal-text">
+        This paragraph uses <strong>internal CSS</strong> (styled by ID selector).
+</p>
+
+<!-- External CSS -->
+<p class="external-style">
+        This paragraph uses <strong>external CSS</strong> (styled by class selector).
+</p>
+
+</body>
+</html>
+Styles :
+
+* styles.css - External CSS file */
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+.external-style {
+    color: green;
+    font-size: 20px;
+}

@@ -1,0 +1,39 @@
+7D.Write a program using math object properties and methods.
+
+Program:
+<!DOCTYPE html>
+<html>
+<head>
+<title>Math Object Example</title>
+<script>
+        function calculateMathValues() {
+            // Generating a random number between 0 and 1
+            let randomNum = Math.random();
+
+            // Using Math methods and properties
+            let piValue = Math.PI;
+            let rounded = Math.round(randomNum * 100);
+            let squareRoot = Math.sqrt(64);
+            let power = Math.pow(2, 4); // 2 to the power of 4
+            let maxVal = Math.max(5, 10, 15, 20);
+            let minVal = Math.min(5, 10, 15, 20);
+
+            // Display the results
+            document.getElementById("output").innerHTML =
+"<h3>Math Object Operations</h3>" +
+"<p><strong>Random Number (0-1):</strong>" + randomNum.toFixed(4) + "</p>" +
+"<p><strong>Rounded (×100):</strong>" + rounded + "</p>" +
+"<p><strong>Value of PI:</strong>" + piValue + "</p>" +
+"<p><strong>Square Root of 64:</strong>" + squareRoot + "</p>" +
+"<p><strong>2<sup>4</sup>:</strong>" + power + "</p>" +
+"<p><strong>Max of [5, 10, 15, 20]:</strong>" + maxVal + "</p>" +
+"<p><strong>Min of [5, 10, 15, 20]:</strong>" + minVal + "</p>";
+        }
+</script>
+</head>
+<body>
+<h2>JavaScript Math Object Demo</h2>
+<button onclick="calculateMathValues()">Calculate Math Values</button>
+<div id="output"></div>
+</body>
+</html>

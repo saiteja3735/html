@@ -1,0 +1,63 @@
+ 6C.Write a program to explain the different ways for taking input.
+
+Program:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Input Methods</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input {
+      padding: 5px;
+      margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+<h2>JavaScript Input Methods</h2>
+
+<!-- Method 1: Input using prompt() -->
+<button onclick="promptInput()">Prompt Input</button>
+<p id="prompt-result"></p>
+
+<!-- Method 2: Input using HTML input field -->
+<input type="text" id="textInput" placeholder="Enter your name">
+<button onclick="readTextInput()">Submit</button>
+<p id="input-result"></p>
+
+<!-- Method 3: Input using confirm() -->
+<button onclick="confirmInput()">Confirm Box</button>
+<p id="confirm-result"></p>
+
+<script>
+    // Method 1: prompt()
+    function promptInput() {
+      let name = prompt("Enter your name:");
+      if (name) {
+        document.getElementById("prompt-result").innerText = "You entered: " + name;
+      }
+    }
+
+    // Method 2: HTML input field
+    function readTextInput() {
+      let value = document.getElementById("textInput").value;
+      document.getElementById("input-result").innerText = "Input from text field: " + value;
+    }
+
+    // Method 3: confirm()
+    function confirmInput() {
+      let result = confirm("Do you like JavaScript?");
+      document.getElementById("confirm-result").innerText = result 
+        ? "User clicked OK (Yes)"
+        : "User clicked Cancel (No)";
+    }
+</script>
+
+</body>
+</html>

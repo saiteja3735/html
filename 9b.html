@@ -1,0 +1,115 @@
+9B .Design a HTML having a text box and four buttons named Factorial, Fibonacci, Prime, and Palindrome. When a button is pressed an appropriate function should be called to display 
+i.Factorial of that number 
+ii.Fibonacci series up to that number
+iii.Prime numbers up to that number
+iv.Is it palindrome or not
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Number Analyzer</title>
+<style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    input, button {
+      margin: 5px;
+      padding: 8px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>Enter a Number:</h2>
+<input type="number" id="numberInput" placeholder="Enter a number">
+
+<br>
+
+<button onclick="calculateFactorial()">Factorial</button>
+<button onclick="generateFibonacci()">Fibonacci</button>
+<button onclick="listPrimes()">Prime</button>
+<button onclick="checkPalindrome()">Palindrome</button>
+
+<div id="output"></div>
+
+<script>
+  function getInputNumber() {
+    return parseInt(document.getElementById("numberInput").value);
+  }
+
+  function calculateFactorial() {
+    const num = getInputNumber();
+    if (isNaN(num) || num < 0) {
+      document.getElementById("output").innerHTML = "Please enter a non-negative integer.";
+      return;
+    }
+    let fact = 1;
+    for (let i = 2; i <= num; i++) {
+      fact *= i;
+    }
+    document.getElementById("output").innerHTML = `Factorial of ${num} is ${fact}`;
+  }
+
+  function generateFibonacci() {
+    const num = getInputNumber();
+    if (isNaN(num) || num < 0) {
+      document.getElementById("output").innerHTML = "Please enter a non-negative number.";
+      return;
+    }
+
+    const fib = [0, 1];
+    while (fib[fib.length - 1] + fib[fib.length - 2] <= num) {
+      fib.push(fib[fib.length - 1] + fib[fib.length - 2]);
+    }
+
+    const result = fib.filter(n => n <= num);
+    document.getElementById("output").innerHTML = `Fibonacci series up to ${num}: ${result.join(', ')}`;
+  }
+
+  function listPrimes() {
+    const num = getInputNumber();
+    if (isNaN(num) || num < 2) {
+      document.getElementById("output").innerHTML = "Enter a number greater than 1.";
+      return;
+    }
+
+    const primes = [];
+    for (let i = 2; i <= num; i++) {
+      let isPrime = true;
+      for (let j = 2; j <= Math.sqrt(i); j++) {
+        if (i % j === 0) {
+          isPrime = false;
+          break;
+        }
+      }
+      if (isPrime) primes.push(i);
+    }
+
+    document.getElementById("output").innerHTML = `Prime numbers up to ${num}: ${primes.join(', ')}`;
+  }
+
+  function checkPalindrome() {
+    const num = getInputNumber();
+    if (isNaN(num)) {
+      document.getElementById("output").innerHTML = "Please enter a valid number.";
+      return;
+    }
+
+    const str = num.toString();
+    const reversed = str.split('').reverse().join('');
+    if (str === reversed) {
+      document.getElementById("output").innerHTML = `${num} is a palindrome.`;
+    } else {
+      document.getElementById("output").innerHTML = `${num} is not a palindrome.`;
+    }
+  }
+</script>
+</body>
+</html>

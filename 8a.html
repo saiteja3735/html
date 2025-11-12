@@ -1,0 +1,38 @@
+8. JavaScript Conditional Statements and Loops
+a.Write a program which asks the user to enter three integers, obtains the numbers from the user and outputs HTML text that displays the larger number followed by the words “LARGER NUMBER” in an information message dialog. If the numbers are equal, output HTML text as “EQUAL NUMBERS”.
+
+Program:
+<!DOCTYPE html>
+<html>
+<head>
+<title>Compare Numbers</title>
+</head>
+<body>
+
+<script>
+  // Ask user for three integers
+  let num1 = parseInt(prompt("Enter the first integer:"));
+  let num2 = parseInt(prompt("Enter the second integer:"));
+  let num3 = parseInt(prompt("Enter the third integer:"));
+
+  // Check if all numbers are equal
+  if (num1 === num2 && num2 === num3) {
+    document.write("<p><strong>EQUAL NUMBERS</strong></p>");
+  } else {
+    // Find the largest number
+    let largest = num1;
+
+    if (num2 > largest) {
+      largest = num2;
+    }
+
+    if (num3 > largest) {
+      largest = num3;
+    }
+
+    document.write(`<p><strong>${largest} LARGER NUMBER</strong></p>`);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+1D. Write a HTML program, in such a way that, rather than placing large images on a page, the preferred technique is to use thumbnails by setting the height and width parameters to something like to 100*100 pixels. Each thumbnail image is also a link to a full sized version of the image. Create an image gallery using this technique
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Thumbnail Image Gallery</title>
+</head>
+<body>
+<h1>Image Gallery</h1>
+<p>Click on a thumbnail to view the full-sized image.</p>
+<div style="display: flex; gap: 15px; flex-wrap: wrap;">
+<!-- Image 1 -->
+<a href="https://www.pexels.com/photo/brown-giraffe-walking-on-brown-grass-67552/" target="_blank">
+<img src="C:\Users\User\Downloads\1.jpg" alt="Image 1" width="100" height="100">
+</a>
+
+<!-- Image 2 -->
+<a href="https://www.pexels.com/photo/close-up-of-a-siamese-fighting-fish-325045/" target="_blank">
+<img src="images/thumb2.jpg" alt="Image 2" width="100" height="100">
+</a>
+
+<!-- Image 3 -->
+<a href="https://www.pexels.com/photo/black-and-green-toucan-on-tree-branch-17811/" target="_blank">
+<img src="images/thumb3.jpg" alt="Image 3" width="100" height="100">
+</a>
+
+<!-- Add more images as needed -->
+</div>
+
+</body>
+</html>

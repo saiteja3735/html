@@ -1,0 +1,68 @@
+6d.Create a webpage which uses prompt dialogue box to ask a voter for his name and age. Display the information in table format along with either the voter can vote or not.
+
+Program:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Voter Eligibility Check</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    table {
+      width: 50%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #333;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+</style>
+</head>
+<body>
+
+<h2>Voter Information</h2>
+
+<div id="output"></div>
+
+<script>
+    // Ask for user input
+    let name = prompt("Enter your name:");
+    let age = prompt("Enter your age:");
+
+    // Convert age to number
+    age = Number(age);
+
+    // Determine voting eligibility
+    let eligibility = (age >= 18) ? "Eligible to Vote" : "Not Eligible to Vote";
+
+    // Display data in a table
+    let tableHTML = `
+<table>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Voting Eligibility</th>
+</tr>
+<tr>
+<td>${name}</td>
+<td>${age}</td>
+<td>${eligibility}</td>
+</tr>
+</table>
+    `;
+
+    // Output to the page
+    document.getElementById("output").innerHTML = tableHTML;
+</script>
+
+</body>
+</html>

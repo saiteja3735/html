@@ -1,0 +1,39 @@
+
+7F.Write a program using regex object properties and methods.
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>RegExp Object Example</title>
+<script>
+        function validateInput() {
+            let userInput = document.getElementById("textInput").value;
+
+            // Define a regular expression pattern (e.g., for a simple email)
+            let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+
+            // Test the pattern against the input
+            let isValid = regex.test(userInput);
+
+            // Display the result
+            let resultMessage = isValid 
+                ? "✅ Valid email address!"
+                : "❌ Invalid email address format.";
+
+            document.getElementById("output").innerHTML =
+"<p><strong>Input:</strong>" + userInput + "</p>" +
+"<p><strong>Result:</strong>" + resultMessage + "</p>" +
+"<p><strong>Pattern Used:</strong>" + regex.toString() + "</p>";
+        }
+</script>
+</head>
+<body>
+<h2>JavaScript RegExp Object Demo</h2>
+<label for="textInput">Enter Email Address:</label>
+<input type="text" id="textInput">
+<button onclick="validateInput()">Validate</button>
+<div id="output"></div>
+</body>
+</html>

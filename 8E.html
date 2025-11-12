@@ -1,0 +1,35 @@
+8E. Develop a program to determine whether a given number is an ‘ARMSTRONG NUMBER’ or not. [Eg: 153 is an Armstrong number, since sum of the cube of the digits is equal to the number i.e.,13 + 53+ 33 = 153]
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Armstrong Number Checker</title>
+</head>
+<body>
+
+<script>
+  // Ask the user for a number
+  let number = parseInt(prompt("Enter a number to check if it's an Armstrong number:"));
+
+  // Convert number to string to work with digits
+  let digits = number.toString();
+  let numDigits = digits.length;
+  let sum = 0;
+
+  // Calculate sum of digits raised to the power of number of digits
+  for (let i = 0; i < numDigits; i++) {
+    sum += Math.pow(parseInt(digits[i]), numDigits);
+  }
+
+  // Compare sum with original number
+  if (sum === number) {
+    document.write(`<p><strong>${number} is an Armstrong number.</strong></p>`);
+  } else {
+    document.write(`<p><strong>${number} is NOT an Armstrong number.</strong></p>`);
+  }
+</script>
+
+</body>
+</html>

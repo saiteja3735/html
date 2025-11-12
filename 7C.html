@@ -1,0 +1,34 @@
+7C.Write a program using array object properties and methods.
+
+Program:
+<!DOCTYPE html>
+<html>
+<head>
+<title>Array Object Example</title>
+<script>
+        function arrayOperations() {
+            // Declare an array (user-defined)
+            let fruits = ["Apple", "Banana", "Mango"];
+
+            // Using array methods and properties
+            fruits.push("Orange");              // Adds an element to the end
+            fruits.unshift("Pineapple");        // Adds an element to the beginning
+            let removedItem = fruits.pop();     // Removes the last element
+            fruits.sort();                      // Sorts the array alphabetically
+            let totalItems = fruits.length;     // Array length
+
+            // Display results
+            document.getElementById("output").innerHTML =
+"<h3>Array Operations</h3>" +
+"<p><strong>Final Array:</strong>" + fruits.join(", ") + "</p>" +
+"<p><strong>Removed Item:</strong>" + removedItem + "</p>" +
+"<p><strong>Total Items:</strong>" + totalItems + "</p>";
+        }
+</script>
+</head>
+<body>
+<h2>JavaScript Array Object Demo</h2>
+<button onclick="arrayOperations()">Perform Array Operations</button>
+<div id="output"></div>
+</body>
+</html>

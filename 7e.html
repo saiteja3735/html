@@ -1,0 +1,42 @@
+7E.Write a program using string object properties and methods.
+
+Program:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>String Object Example</title>
+<script>
+        function stringOperations() {
+            // Create a string
+            let message = "  Hello, JavaScript World!  ";
+
+            // Use string methods and properties
+            let length = message.length;
+            let trimmed = message.trim();             // Remove whitespace
+            let upper = trimmed.toUpperCase();        // Convert to uppercase
+            let lower = trimmed.toLowerCase();        // Convert to lowercase
+            let sliced = trimmed.slice(7, 17);        // Extract part of the string
+            let replaced = trimmed.replace("JavaScript", "String");
+            let includesCheck = trimmed.includes("World");
+
+            // Display results
+            document.getElementById("output").innerHTML =
+"<h3>String Operations</h3>" +
+"<p><strong>Original:</strong> '" + message + "'</p>" +
+"<p><strong>Trimmed:</strong> '" + trimmed + "'</p>" +
+"<p><strong>Length:</strong>" + length + "</p>" +
+"<p><strong>Uppercase:</strong>" + upper + "</p>" +
+"<p><strong>Lowercase:</strong>" + lower + "</p>" +
+"<p><strong>Sliced (7-17):</strong> '" + sliced + "'</p>" +
+"<p><strong>Replaced 'JavaScript' with 'String':</strong>" + replaced + "</p>" +
+"<p><strong>Includes 'World':</strong>" + includesCheck + "</p>";
+        }
+</script>
+</head>
+<body>
+<h2>JavaScript String Object Demo</h2>
+<button onclick="stringOperations()">Perform String Operations</button>
+<div id="output"></div>
+</body>
+</html>
